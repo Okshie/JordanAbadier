@@ -103,6 +103,24 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
 .req .btn{cursor:pointer;font:inherit;font-weight:700;border-width:2px}
 .proj p a{text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Featured IoT project: details on the left, dashboard screenshot on the right */
+.proj-featured{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px,42%);
+  align-items:center;
+  gap:28px;
+}
+.proj-featured .proj-info{min-width:0;display:flex;flex-direction:column;height:100%}
+.proj-preview{display:block;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);line-height:0}
+.proj-preview img{display:block;width:100%;height:320px;object-fit:cover;object-position:top center;transition:transform .25s ease}
+.proj-preview:hover img{transform:scale(1.025)}
+@media (max-width:760px){
+  .proj-featured{grid-template-columns:1fr;gap:20px}
+  .proj-preview img{height:auto;max-height:420px;object-fit:contain}
+}
+
 </style>
 </head>
 <body>
@@ -118,7 +136,7 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
 
 <header class="hero"><div class="wrap">
   <div>
-    <p class="status"><i></i>Open to internship and entry-level roles</p>
+    <p class="status"><i></i>Open to On-The-Job Training roles</p>
     <h1>Jordan Manguera Abadier</h1>
     <p class="lead">Computer Engineering student at Laguna State Polytechnic University. I learn fast, think through problems carefully, and communicate clearly with the people I work with.</p>
     <div class="btns">
@@ -154,13 +172,20 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
     <h2>Projects</h2>
     <div class="projects">
       <div class="proj" style="border-style:solid;border-color:var(--accent)"><h3>IOT-BASED CRAYFISH MONITORING AND GROWING SYSTEM</h3><p>It solves the problem of Automatic Feeding System, Water Quality Monitoring System, and Notifications sent to users regarding water quality conditions, and feeding schedules with the use of ESP32, Supabase, and Netlify. The result is still ongoing.</p></div>
-      <div class="proj" style="border-style:solid;border-color:var(--accent)"><h3>IoT Crayfish Monitoring System</h3><p><a href="https://iotcrayfishmonitoringsystem.netlify.app/index.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">View the project</a></p>
-        <p style="margin-top:16px;color:var(--text)">Send me a message for the username and password to be sure if you look forward to our project.</p>
-        <div class="req push">
-          <input id="rq-name" type="text" placeholder="Your Name" aria-label="Your Name" autocomplete="name">
-          <input id="rq-co" type="text" placeholder="Company Name" aria-label="Company Name" autocomplete="organization">
-          <button type="button" class="btn main" onclick="sendReq()">Request login</button>
+      <div class="proj proj-featured" style="border-style:solid;border-color:var(--accent)">
+        <div class="proj-info">
+          <h3>IoT Crayfish Monitoring System</h3>
+          <p><a href="https://iotcrayfishmonitoringsystem.netlify.app/index.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">View the project</a></p>
+          <p style="margin-top:16px;color:var(--text)">Send me a message for the username and password to be sure if you look forward to our project.</p>
+          <div class="req push">
+            <input id="rq-name" type="text" placeholder="Your Name" aria-label="Your Name" autocomplete="name">
+            <input id="rq-co" type="text" placeholder="Company Name" aria-label="Company Name" autocomplete="organization">
+            <button type="button" class="btn main" onclick="sendReq()">Request login</button>
+          </div>
         </div>
+        <a class="proj-preview" href="crayfish-dashboard.png" target="_blank" rel="noopener" aria-label="Open the IoT Crayfish Monitoring System dashboard screenshot">
+          <img src="crayfish-dashboard.png" alt="Dashboard preview of the IoT Crayfish Monitoring System showing sensor readings, monitoring trends, water management controls, and system events" loading="lazy">
+        </a>
       </div>
     </div>
   </section>
