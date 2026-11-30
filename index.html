@@ -74,13 +74,14 @@ h2{font:700 clamp(1.6rem,3.5vw,2.1rem)/1.2 var(--head);color:var(--ink);margin:0
 .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
 .chips li{background:var(--tint);color:var(--ink);font-weight:600;font-size:.95rem;padding:8px 16px;border-radius:999px}
 
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.proj{border:2px dashed var(--line);border-radius:14px;padding:24px;background:transparent}
-.proj h3{margin:0 0 6px;font:600 1.05rem var(--body);color:var(--ink)}
-.proj p{margin:0;color:var(--muted);font-size:.95rem}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:stretch;margin-top:28px}
+.proj{display:flex;flex-direction:column;border:2px solid var(--accent)!important;border-radius:16px;padding:28px;background:var(--surface)}
+.proj .push{margin-top:auto;padding-top:18px}
+.proj h3{margin:0 0 12px;font:700 1.15rem/1.3 var(--head);color:var(--ink)}
+.proj p{margin:0;color:var(--text);font-size:.97rem}
 
 .contact{background:var(--ink);color:var(--bg);border-radius:20px;padding:48px 32px;text-align:center;margin-top:8px}
-.contact h2{color:var(--bg)}
+.contact .ask{font:600 clamp(1.2rem,3vw,1.5rem)/1.4 var(--head);opacity:1;margin-bottom:24px}
 .contact p{color:var(--bg);opacity:.85;margin:0 auto 24px;max-width:30em}
 .contact .btn.main{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .contact .btn.alt{color:var(--bg);border-color:var(--bg)}
@@ -96,6 +97,11 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
   .facts .wrap,.cols,.projects{grid-template-columns:1fr}
   .contact{padding:36px 20px}
 }
+.req{display:grid;gap:10px;margin-top:12px}
+.req input{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.req input::placeholder{color:var(--muted)}
+.req .btn{cursor:pointer;font:inherit;font-weight:700;border-width:2px}
+.proj p a{text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -132,6 +138,7 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
 <main class="wrap">
   <section id="education">
     <h2>Education</h2>
+    <p class="sub">From elementary school to engineering, in Laguna.</p>
     <ol class="timeline">
       <li class="now"><span class="yr">2021 – Present</span><h3>BS in Computer Engineering</h3><p>Laguna State Polytechnic University</p></li>
       <li><span class="yr">2019 – 2021</span><h3>Senior High School, General Academic Strand</h3><p>Liceo de Pagsanjan</p></li>
@@ -142,6 +149,7 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
 
   <section id="skills">
     <h2>Skills and languages</h2>
+    <p class="sub">What I bring to a team.</p>
     <div class="cols">
       <div class="box"><h3>Core skills</h3>
         <ul class="chips"><li>Time management</li><li>Critical thinking</li><li>Creativity</li><li>Communication</li></ul></div>
@@ -155,17 +163,19 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
     <div class="projects">
       <div class="proj" style="border-style:solid;border-color:var(--accent)"><h3>IOT-BASED CRAYFISH MONITORING AND GROWING SYSTEM</h3><p>It solves the problem of Automatic Feeding System, Water Quality Monitoring System, and Notifications sent to users regarding water quality conditions, and feeding schedules with the use of ESP32, Supabase, and Netlify. The result is still ongoing.</p></div>
       <div class="proj" style="border-style:solid;border-color:var(--accent)"><h3>IoT Crayfish Monitoring System</h3><p><a href="https://iotcrayfishmonitoringsystem.netlify.app/index.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">View the project</a></p>
-        <p style="margin-top:16px">Send me a message for the username and password to be sure if you look forward to our project.</p>
-        <div class="req">
+        <p style="margin-top:16px;color:var(--text)">Send me a message for the username and password to be sure if you look forward to our project.</p>
+        <div class="req push">
           <input id="rq-name" type="text" placeholder="Your Name" aria-label="Your Name" autocomplete="name">
           <input id="rq-co" type="text" placeholder="Company Name" aria-label="Company Name" autocomplete="organization">
           <button type="button" class="btn main" onclick="sendReq()">Request login</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="contact">
     <div class="contact">
-      <h2>I’m looking for a chance to apply. Send me a message and I’ll reply as soon as I can.</h2>
+      <p class="ask">I’m looking for a chance to apply. Send me a message and I’ll reply as soon as I can.</p>
       <div class="btns" style="justify-content:center">
         <a class="btn main" href="mailto:jordanabadierja@gmail.com">Send an email</a>
         <a class="btn alt" href="https://facebook.com/jordan.abadier.9" target="_blank" rel="noopener">Facebook</a>
@@ -176,5 +186,20 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
 </main>
 
 <footer><div class="wrap">© 2026 Jordan Abadier</div></footer>
+<script>
+function sendReq(){
+  var n=document.getElementById('rq-name').value.trim(),c=document.getElementById('rq-co').value.trim();
+  if(!n||!c){alert('Please enter your name and company name.');return;}
+  var to='jordanabadierja@gmail.com',
+      su='Login request: IoT Crayfish Monitoring System',
+      body='Hello Jordan,\n\nI viewed your IoT Crayfish Monitoring System and would like the username and password.\n\nName: '+n+'\nCompany: '+c+'\n\nThank you.';
+  var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(mobile){
+    location.href='mailto:'+to+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
+  }else{
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body),'_blank','noopener');
+  }
+}
+</script>
 </body>
 </html>
