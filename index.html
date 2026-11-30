@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1626" media="(prefers-color-scheme: dark)">
 <title>Jordan Abadier | Computer Engineering Student</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -20,41 +23,39 @@
 :root[data-theme="dark"]{
   --bg:#0a1626; --surface:#111f33; --ink:#eaf1fa; --text:#b8c6d8; --muted:#8393a8;
   --line:#22344d; --accent:#3fc7b0; --accent-ink:#06231e; --tint:#12302f; color-scheme:dark;}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--body)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--body);overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left)) 0 max(24px,env(safe-area-inset-right))}
 
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-nav b{font:700 1.05rem var(--head);color:var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+nav b{font:700 1.05rem var(--head);color:var(--ink);white-space:nowrap}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--text)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--text)}
 nav a:hover{color:var(--accent)}
 
 .hero{padding:72px 0 56px}
 .hero .wrap{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
 .status{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:var(--accent);font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:999px;margin:0 0 20px}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;animation:pulse 2s ease-out 3}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;flex:none;animation:pulse 2s ease-out 3}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 10px transparent}}
-h1{font:700 clamp(2.4rem,6vw,4rem)/1.05 var(--head);color:var(--ink);margin:0 0 18px;letter-spacing:-.02em}
+h1{font:700 clamp(2.2rem,6vw,4rem)/1.05 var(--head);color:var(--ink);margin:0 0 18px;letter-spacing:-.02em}
 .lead{font-size:1.2rem;max-width:34em;margin:0 0 28px;color:var(--text)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+.btn{display:inline-block;padding:13px 24px;min-height:44px;border-radius:10px;font-weight:700;text-decoration:none;text-align:center;border:2px solid var(--accent)}
 .btn.main{background:var(--accent);color:var(--accent-ink)}
 .btn.alt{color:var(--accent)}
-.btn:hover{transform:translateY(-2px)}
-.avatar{width:220px;height:220px;border-radius:50%;background:var(--ink);display:grid;place-items:center;border:6px solid var(--surface);box-shadow:0 0 0 2px var(--accent)}
-.avatar{position:relative;overflow:hidden}.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (hover:hover){.btn:hover{transform:translateY(-2px)}}
+.avatar{width:220px;height:220px;border-radius:50%;background:var(--ink);display:grid;place-items:center;border:6px solid var(--surface);box-shadow:0 0 0 2px var(--accent);position:relative;overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .avatar span{font:700 4.2rem var(--head);color:var(--bg);letter-spacing:-.03em}
 
 .facts{background:var(--surface);border-block:1px solid var(--line)}
-.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-block:28px}
-.facts dt{font-size:.9rem;color:var(--muted);margin:0}
-.facts dd{margin:2px 0 0;font:600 1.1rem var(--head);color:var(--ink)}
 
 section{padding:64px 0 8px}
 h2{font:700 clamp(1.6rem,3.5vw,2.1rem)/1.2 var(--head);color:var(--ink);margin:0 0 8px}
@@ -75,36 +76,26 @@ h2{font:700 clamp(1.6rem,3.5vw,2.1rem)/1.2 var(--head);color:var(--ink);margin:0
 .chips li{background:var(--tint);color:var(--ink);font-weight:600;font-size:.95rem;padding:8px 16px;border-radius:999px}
 
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:stretch;margin-top:28px}
-.proj{display:flex;flex-direction:column;border:2px solid var(--accent)!important;border-radius:16px;padding:28px;background:var(--surface)}
+.proj{display:flex;flex-direction:column;border:2px solid var(--accent);border-radius:16px;padding:28px;background:var(--surface)}
 .proj .push{margin-top:auto;padding-top:18px}
 .proj h3{margin:0 0 12px;font:700 1.15rem/1.3 var(--head);color:var(--ink)}
 .proj p{margin:0;color:var(--text);font-size:.97rem}
 
 .contact{background:var(--ink);color:var(--bg);border-radius:20px;padding:48px 32px;text-align:center;margin-top:8px}
-.contact .ask{font:600 clamp(1.2rem,3vw,1.5rem)/1.4 var(--head);opacity:1;margin-bottom:24px}
-.contact p{color:var(--bg);opacity:.85;margin:0 auto 24px;max-width:30em}
+.contact .ask{font:600 clamp(1.2rem,3vw,1.5rem)/1.4 var(--head);margin:0 auto 24px;max-width:30em}
 .contact .btn.main{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 .contact .btn.alt{color:var(--bg);border-color:var(--bg)}
-.mail{display:block;margin-top:18px;font-weight:600;opacity:.85}
+.mail{display:inline-block;margin-top:18px;padding:10px 0;font-weight:600;opacity:.85}
 
 footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem}
 
-@media (max-width:760px){
-  nav ul{gap:14px}
-  .hero{padding:44px 0 36px}
-  .hero .wrap{grid-template-columns:1fr;gap:28px}
-  .avatar{order:-1;width:130px;height:130px}.avatar span{font-size:2.6rem}
-  .facts .wrap,.cols,.projects{grid-template-columns:1fr}
-  .contact{padding:36px 20px}
-}
 .req{display:grid;gap:10px;margin-top:12px}
-.req input{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+/* 16px font stops iPhones from zooming in when a field is tapped */
+.req input{font:inherit;font-size:16px;padding:12px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;-webkit-appearance:none;appearance:none}
 .req input::placeholder{color:var(--muted)}
-.req .btn{cursor:pointer;font:inherit;font-weight:700;border-width:2px}
+.req .btn{cursor:pointer;font:inherit;font-weight:700;border:2px solid var(--accent)}
 .proj p a{text-underline-offset:3px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* Featured IoT project: details on the left, dashboard screenshot on the right */
 .proj-featured{
   grid-column:1 / -1;
   display:grid;
@@ -115,12 +106,31 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
 .proj-featured .proj-info{min-width:0;display:flex;flex-direction:column;height:100%}
 .proj-preview{display:block;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);line-height:0}
 .proj-preview img{display:block;width:100%;height:320px;object-fit:cover;object-position:top center;transition:transform .25s ease}
-.proj-preview:hover img{transform:scale(1.025)}
+@media (hover:hover){.proj-preview:hover img{transform:scale(1.025)}}
+
+/* Tablets and phones */
 @media (max-width:760px){
+  nav ul{gap:4px}
+  nav a{padding:0 8px;font-size:.9rem}
+  .hero{padding:44px 0 36px}
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .avatar{order:-1;width:130px;height:130px}
+  .avatar span{font-size:2.6rem}
+  .cols,.projects{grid-template-columns:1fr}
+  .contact{padding:36px 20px}
+  .btns .btn{flex:1 1 auto}
+  .proj{padding:22px}
   .proj-featured{grid-template-columns:1fr;gap:20px}
   .proj-preview img{height:auto;max-height:420px;object-fit:contain}
 }
-
+/* Small phones: hide the name in the bar so the menu never overflows */
+@media (max-width:480px){
+  nav b{display:none}
+  nav .wrap{justify-content:center}
+  .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  .lead{font-size:1.08rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -140,7 +150,7 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
     <h1>Jordan Manguera Abadier</h1>
     <p class="lead">Computer Engineering student at Laguna State Polytechnic University. I learn fast, think through problems carefully, and communicate clearly with the people I work with.</p>
     <div class="btns">
-      <a class="btn main" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">Email me</a>
+      <a class="btn main mail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">Email me</a>
       <a class="btn alt" href="#education">See my background</a>
     </div>
   </div>
@@ -171,8 +181,8 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
   <section id="projects">
     <h2>Projects</h2>
     <div class="projects">
-      <div class="proj" style="border-style:solid;border-color:var(--accent)"><h3>IOT-BASED CRAYFISH MONITORING AND GROWING SYSTEM</h3><p>It solves the problem of Automatic Feeding System, Water Quality Monitoring System, and Notifications sent to users regarding water quality conditions, and feeding schedules with the use of ESP32, Supabase, and Netlify. The result is still ongoing.</p></div>
-      <div class="proj proj-featured" style="border-style:solid;border-color:var(--accent)">
+      <div class="proj"><h3>IOT-BASED CRAYFISH MONITORING AND GROWING SYSTEM</h3><p>It solves the problem of Automatic Feeding System, Water Quality Monitoring System, and Notifications sent to users regarding water quality conditions, and feeding schedules with the use of ESP32, Supabase, and Netlify. The result is still ongoing.</p></div>
+      <div class="proj proj-featured">
         <div class="proj-info">
           <h3>IoT Crayfish Monitoring System</h3>
           <p><a href="https://iotcrayfishmonitoringsystem.netlify.app/index.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">View the project</a></p>
@@ -194,27 +204,32 @@ footer{padding:40px 0;margin-top:48px;border-top:1px solid var(--line);text-alig
     <div class="contact">
       <p class="ask">I’m looking for a chance to apply. Send me a message and I’ll reply as soon as I can.</p>
       <div class="btns" style="justify-content:center">
-        <a class="btn main" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">Send an email</a>
+        <a class="btn main mail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">Send an email</a>
         <a class="btn alt" href="https://facebook.com/jordan.abadier.9" target="_blank" rel="noopener">Facebook</a>
       </div>
-      <a class="mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">jordanabadierja@gmail.com</a>
+      <a class="mail mail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">jordanabadierja@gmail.com</a>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap">© 2026 Jordan Abadier</div></footer>
 <script>
+var TO='jordanabadierja@gmail.com';
+// Phones/tablets: open the device's own mail app. Computers: Gmail in the browser.
+var isTouch=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform));
+if(isTouch){
+  var links=document.querySelectorAll('a.mail-link');
+  for(var i=0;i<links.length;i++){links[i].href='mailto:'+TO;links[i].removeAttribute('target');}
+}
 function sendReq(){
   var n=document.getElementById('rq-name').value.trim(),c=document.getElementById('rq-co').value.trim();
   if(!n||!c){alert('Please enter your name and company name.');return;}
-  var to='jordanabadierja@gmail.com',
-      su='Login request: IoT Crayfish Monitoring System',
+  var su='Login request: IoT Crayfish Monitoring System',
       body='Hello Jordan,\n\nI viewed your IoT Crayfish Monitoring System and would like the username and password.\n\nName: '+n+'\nCompany: '+c+'\n\nThank you.';
-  var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if(mobile){
-    location.href='mailto:'+to+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
+  if(isTouch){
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
   }else{
-    window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body),'_blank','noopener');
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body),'_blank','noopener');
   }
 }
 </script>
