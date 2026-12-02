@@ -2,160 +2,317 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f6fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1626" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1626">
+
 <title>Jordan Abadier | Computer Engineering Student</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolio-style.css">
 </head>
+
 <body>
-<aside class="sidebar is-open" id="sideNav" aria-label="Main navigation">
-  <div class="sidebar-brand">
-    <div class="sidebar-avatar">JA</div>
-    <div><strong>Jordan Abadier</strong><small>Personal Portfolio</small></div>
-  </div>
-  <nav class="side-links">
-    <a href="#profile" class="side-link active" data-page="profile"><span>01</span>Profile</a>
-    <a href="#education" class="side-link" data-page="education"><span>02</span>Education</a>
-    <a href="#skills" class="side-link" data-page="skills"><span>03</span>Skills</a>
-    <a href="#projects" class="side-link" data-page="projects"><span>04</span>Projects</a>
-    <a href="#contact" class="side-link" data-page="contact"><span>05</span>Contact</a>
-  </nav>
-  <div class="sidebar-foot">© 2026 Jordan Abadier</div>
+
+<!-- SIDEBAR TOGGLE -->
+<button
+    class="menu-toggle"
+    id="menuToggle"
+    type="button"
+    aria-label="Close sidebar"
+    aria-controls="sideNav"
+    aria-expanded="true">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sideNav" aria-label="Main navigation">
+
+    <div class="sidebar-brand">
+        <div class="sidebar-avatar">JA</div>
+        <div>
+            <strong>Jordan Abadier</strong>
+            <small>Personal Portfolio</small>
+        </div>
+    </div>
+
+    <nav class="side-links">
+        <a href="#profile" class="side-link active" data-page="profile">
+            <span>01</span> Profile
+        </a>
+
+        <a href="#education" class="side-link" data-page="education">
+            <span>02</span> Education
+        </a>
+
+        <a href="#skills" class="side-link" data-page="skills">
+            <span>03</span> Skills
+        </a>
+
+        <a href="#projects" class="side-link" data-page="projects">
+            <span>04</span> Projects
+        </a>
+
+        <a href="#contact" class="side-link" data-page="contact">
+            <span>05</span> Contact
+        </a>
+    </nav>
+
+    <div class="sidebar-foot">
+        © 2026 Jordan Abadier
+    </div>
+
 </aside>
 
-<header class="hero page-section active-page" id="profile" data-page-panel="profile"><div class="wrap">
-  <div>
-    <p class="status"><i></i>Open to On-The-Job Training roles</p>
-    <h1>Jordan Manguera Abadier</h1>
-    <p class="lead">Computer Engineering student at Laguna State Polytechnic University. I learn fast, think through problems carefully, and communicate clearly with the people I work with.</p>
-  </div>
-  <div class="profile-photo-wrap"><div class="avatar"><span aria-hidden="true">JA</span><img src="Gemini_Generated_Image_ab0e6lab0e6lab0e%20(1)%20-%20Copy.png" alt="Jordan Abadier's profile picture" onerror="this.remove()"></div><p class="profile-age">Age: <strong id="profileAge">23</strong></p></div>
-</div></header>
+<!-- PROFILE -->
+<header class="hero page-section active-page"
+        id="profile"
+        data-page-panel="profile">
+
+    <div class="wrap">
+
+        <div>
+            <p class="status">
+                <i></i>
+                Open to On-The-Job Training roles
+            </p>
+
+            <h1>Jordan Manguera Abadier</h1>
+
+            <p class="lead">
+                Computer Engineering student at Laguna State Polytechnic University.
+                I learn fast, think through problems carefully, and communicate
+                clearly with the people I work with.
+            </p>
+        </div>
+
+        <div class="profile-photo-wrap">
+
+            <div class="avatar">
+                <span aria-hidden="true">JA</span>
+
+                <img
+                    src="Gemini_Generated_Image_ab0e6lab0e6lab0e%20(1)%20-%20Copy.png"
+                    alt="Jordan Abadier's profile picture"
+                    onerror="this.remove()">
+            </div>
+
+            <p class="profile-age">
+                Age: <strong id="profileAge">23</strong>
+            </p>
+
+        </div>
+
+    </div>
+</header>
 
 <main class="wrap">
-  <section id="education" class="page-section" data-page-panel="education">
-    <h2>Education</h2>
-    <ol class="timeline">
-      <li class="now"><span class="yr">2021 – Present</span><h3>BS in Computer Engineering</h3><p>Laguna State Polytechnic University</p></li>
-      <li><span class="yr">2019 – 2021</span><h3>Senior High School, General Academic Strand</h3><p>Liceo de Pagsanjan</p></li>
-      <li><span class="yr">2015 – 2019</span><h3>High School</h3><p>Liceo de Pagsanjan</p></li>
-      <li><span class="yr">2009 – 2015</span><h3>Elementary</h3><p>Caliraya Elementary School</p></li>
-    </ol>
-  </section>
 
-  <section id="skills" class="page-section" data-page-panel="skills">
-    <h2>Skills and languages</h2>
-    <div class="cols">
-      <div class="box"><h3>Core skills</h3>
-        <ul class="chips"><li>Time management</li><li>Critical thinking</li><li>Computer and MS Office</li><li>Creativity</li><li>Communication</li></ul></div>
-      <div class="box"><h3>Languages</h3>
-        <ul class="chips"><li>English</li><li>Tagalog</li></ul></div>
-    </div>
-  </section>
+    <!-- EDUCATION -->
+    <section id="education"
+             class="page-section"
+             data-page-panel="education">
 
-  <section id="projects" class="page-section" data-page-panel="projects">
-    <h2>Projects</h2>
-    <div class="projects">
-      <div class="proj"><h3>IOT-BASED CRAYFISH MONITORING AND GROWING SYSTEM</h3><p>It solves the problem of Automatic Feeding System, Water Quality Monitoring System, and Notifications sent to users regarding water quality conditions, and feeding schedules with the use of ESP32, Supabase, and Netlify. The result is still ongoing.</p></div>
-      <div class="proj proj-featured">
-        <div class="proj-info">
-          <h3>IoT Crayfish Monitoring System</h3>
-          <p><a href="https://iotcrayfishmonitoringsystem.netlify.app/index.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">View the project</a></p>
-          <p style="margin-top:16px;color:var(--text)">Please message me to get the username and password so you can confirm your interest in our project and see the parts that aren’t shown in the photo.</p>
-          <div class="req push">
-            <input id="rq-name" type="text" placeholder="Your Name" aria-label="Your Name" autocomplete="name">
-            <input id="rq-co" type="text" placeholder="Company Name" aria-label="Company Name" autocomplete="organization">
-            <button type="button" class="btn main" onclick="sendReq()">Request login</button>
-          </div>
+        <h2>Education</h2>
+
+        <ol class="timeline">
+
+            <li class="now">
+                <span class="yr">2021 – Present</span>
+                <h3>BS in Computer Engineering</h3>
+                <p>Laguna State Polytechnic University</p>
+            </li>
+
+            <li>
+                <span class="yr">2019 – 2021</span>
+                <h3>Senior High School, General Academic Strand</h3>
+                <p>Liceo de Pagsanjan</p>
+            </li>
+
+            <li>
+                <span class="yr">2015 – 2019</span>
+                <h3>High School</h3>
+                <p>Liceo de Pagsanjan</p>
+            </li>
+
+            <li>
+                <span class="yr">2009 – 2015</span>
+                <h3>Elementary</h3>
+                <p>Caliraya Elementary School</p>
+            </li>
+
+        </ol>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills"
+             class="page-section"
+             data-page-panel="skills">
+
+        <h2>Skills and languages</h2>
+
+        <div class="cols">
+
+            <div class="box">
+                <h3>Core skills</h3>
+
+                <ul class="chips">
+                    <li>Time management</li>
+                    <li>Critical thinking</li>
+                    <li>Creativity</li>
+                    <li>Communication</li>
+                </ul>
+            </div>
+
+            <div class="box">
+                <h3>Languages</h3>
+
+                <ul class="chips">
+                    <li>English</li>
+                    <li>Tagalog</li>
+                </ul>
+            </div>
+
         </div>
-        <a class="proj-preview" href="Crayfish Monitoring.png" target="_blank" rel="noopener" aria-label="Open the IoT Crayfish Monitoring System dashboard screenshot">
-          <img src="Crayfish Monitoring.png" alt="Dashboard preview of the IoT Crayfish Monitoring System showing sensor readings, monitoring trends, water management controls, and system events" loading="lazy">
-        </a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact" class="page-section" data-page-panel="contact">
-    <div class="contact">
-      <p class="ask">I’m looking for a chance to apply. Send me a message and I’ll reply as soon as I can.</p>
-      <div class="btns" style="justify-content:center">
-        <a class="btn main mail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">Send an email</a>
-        <a class="btn alt" href="https://facebook.com/jordan.abadier.9" target="_blank" rel="noopener">Facebook</a>
-      </div>
-      <a class="mail mail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">jordanabadierja@gmail.com</a>
-    </div>
-  </section>
+    <!-- PROJECTS -->
+    <section id="projects"
+             class="page-section"
+             data-page-panel="projects">
+
+        <h2>Projects</h2>
+
+        <div class="projects">
+
+            <div class="proj">
+                <h3>IOT-BASED CRAYFISH MONITORING AND GROWING SYSTEM</h3>
+
+                <p>
+                    It solves the problem of Automatic Feeding System,
+                    Water Quality Monitoring System, and Notifications
+                    sent to users regarding water quality conditions,
+                    and feeding schedules with the use of ESP32,
+                    Supabase, and Netlify. The result is still ongoing.
+                </p>
+            </div>
+
+            <div class="proj proj-featured">
+
+                <div class="proj-info">
+
+                    <h3>IoT Crayfish Monitoring System</h3>
+
+                    <p>
+                        <a href="https://iotcrayfishmonitoringsystem.netlify.app/index.html"
+                           target="_blank"
+                           rel="noopener"
+                           style="color:var(--accent);font-weight:700">
+                            View the project
+                        </a>
+                    </p>
+
+                    <p style="margin-top:16px">
+                        Please message me to get the username and password
+                        so you can confirm your interest in our project and
+                        see the parts that aren't shown in the photo.
+                    </p>
+
+                    <div class="req">
+
+                        <input
+                            id="rq-name"
+                            type="text"
+                            placeholder="Your Name"
+                            aria-label="Your Name"
+                            autocomplete="name">
+
+                        <input
+                            id="rq-co"
+                            type="text"
+                            placeholder="Company Name"
+                            aria-label="Company Name"
+                            autocomplete="organization">
+
+                        <button type="button"
+                                class="btn main"
+                                onclick="sendReq('rq-name','rq-co')">
+                            Request login
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <a class="proj-preview"
+                   href="Crayfish Monitoring.png"
+                   target="_blank"
+                   rel="noopener"
+                   aria-label="Open project dashboard image">
+
+                    <img
+                        src="Crayfish Monitoring.png"
+                        alt="IoT Crayfish Monitoring System dashboard"
+                        loading="lazy">
+
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact"
+             class="page-section"
+             data-page-panel="contact">
+
+        <div class="contact">
+
+            <p class="ask">
+                I'm looking for a chance to apply.
+                Send me a message and I'll reply as soon as I can.
+            </p>
+
+            <div class="btns" style="justify-content:center">
+
+                <a class="btn main mail-link"
+                   href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com"
+                   target="_blank"
+                   rel="noopener">
+                    Send an email
+                </a>
+
+                <a class="btn alt"
+                   href="https://facebook.com/jordan.abadier.9"
+                   target="_blank"
+                   rel="noopener">
+                    Facebook
+                </a>
+
+            </div>
+
+            <a class="mail mail-link"
+               href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com"
+               target="_blank"
+               rel="noopener">
+                jordanabadierja@gmail.com
+            </a>
+
+        </div>
+        <footer>
+          <div class="wrap">
+              © 2026 Jordan Abadier
+          </div>
+        </footer>
+    </section>
+
 </main>
 
-<footer><div class="wrap">© 2026 Jordan Abadier</div></footer>
-<script>
-(function(){
-  var links = document.querySelectorAll('.side-link');
-  var panels = document.querySelectorAll('[data-page-panel]');
+<script src="script.js"></script>
 
-  function showPage(page){
-    panels.forEach(function(panel){
-      var active = panel.getAttribute('data-page-panel') === page;
-      panel.classList.toggle('active-page', active);
-      panel.setAttribute('aria-hidden', active ? 'false' : 'true');
-    });
-    links.forEach(function(link){
-      var active = link.getAttribute('data-page') === page;
-      link.classList.toggle('active', active);
-      if(active){ link.setAttribute('aria-current','page'); }
-      else { link.removeAttribute('aria-current'); }
-    });
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
-
-  links.forEach(function(link){
-    link.addEventListener('click', function(event){
-      event.preventDefault();
-      var page = link.getAttribute('data-page');
-      showPage(page);
-      history.replaceState(null, '', '#' + page);
-    });
-  });
-
-  var initialPage = location.hash.replace('#','');
-  var validPages = ['profile','education','skills','projects','contact'];
-  showPage(validPages.indexOf(initialPage) >= 0 ? initialPage : 'profile');
-
-  // Birthday: October 22, 2003. Age updates automatically every calendar year.
-  function updateAge(){
-    var today = new Date();
-    var age = today.getFullYear() - 2003;
-    var birthdayHasPassed = today.getMonth() > 9 ||
-      (today.getMonth() === 9 && today.getDate() >= 22);
-    if(!birthdayHasPassed){ age--; }
-    document.getElementById('profileAge').textContent = age;
-  }
-  updateAge();
-})();
-
-
-var TO='jordanabadierja@gmail.com';
-// Phones/tablets: open the device's own mail app. Computers: Gmail in the browser.
-var isTouch=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform));
-if(isTouch){
-  var links=document.querySelectorAll('a.mail-link');
-  for(var i=0;i<links.length;i++){links[i].href='mailto:'+TO;links[i].removeAttribute('target');}
-}
-function sendReq(nameId,coId){
-  var n=document.getElementById(nameId).value.trim(),c=document.getElementById(coId).value.trim();
-  if(!n||!c){alert('Please enter your name and company name.');return;}
-  var su='Login request: IoT Crayfish Monitoring System',
-      body='Hello Jordan,\n\nI viewed your IoT Crayfish Monitoring System and would like the username and password.\n\nName: '+n+'\nCompany: '+c+'\n\nThank you.';
-  if(isTouch){
-    location.href='mailto:'+TO+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(body);
-  }else{
-    window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(body),'_blank','noopener');
-  }
-}
-</script>
 </body>
 </html>
