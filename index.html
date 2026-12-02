@@ -15,8 +15,6 @@
 <nav><div class="wrap">
   <b>Jordan Abadier</b>
   <ul>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -29,37 +27,31 @@
     <p class="lead">Computer Engineering student at Laguna State Polytechnic University. I learn fast, think through problems carefully, and communicate clearly with the people I work with.</p>
     <div class="btns">
       <a class="btn main mail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">Email me</a>
-      <a class="btn alt" href="#education">See my background</a>
     </div>
   </div>
   <div class="avatar"><span aria-hidden="true">JA</span><img src="Gemini_Generated_Image_ab0e6lab0e6lab0e%20(1)%20-%20Copy.png" alt="Jordan Abadier's profile picture" onerror="this.remove()"></div>
 </div></header>
 
 <main class="wrap">
-  <section id="education">
-    <h2>Education</h2>
-    <ol class="timeline">
-      <li class="now"><span class="yr">2021 – Present</span><h3>BS in Computer Engineering</h3><p>Laguna State Polytechnic University</p></li>
-      <li><span class="yr">2019 – 2021</span><h3>Senior High School, General Academic Strand</h3><p>Liceo de Pagsanjan</p></li>
-      <li><span class="yr">2015 – 2019</span><h3>High School</h3><p>Liceo de Pagsanjan</p></li>
-      <li><span class="yr">2009 – 2015</span><h3>Elementary</h3><p>Caliraya Elementary School</p></li>
-    </ol>
-  </section>
-
-  <section id="skills">
-    <h2>Skills and languages</h2>
-    <div class="cols">
-      <div class="box"><h3>Core skills</h3>
-        <ul class="chips"><li>Time management</li><li>Critical thinking</li><li>Creativity</li><li>Computer and MS Office</li><li>Communication</li></ul></div>
-      <div class="box"><h3>Languages</h3>
-        <ul class="chips"><li>English</li><li>Tagalog</li></ul></div>
-    </div>
-  </section>
-
   <section id="projects">
     <h2>Projects</h2>
     <div class="projects">
-      <div class="proj"><h3>IOT-BASED CRAYFISH MONITORING AND GROWING SYSTEM</h3><p>It solves the problem of Automatic Feeding System, Water Quality Monitoring System, and Notifications sent to users regarding water quality conditions, and feeding schedules with the use of ESP32, Supabase, and Netlify. The result is still ongoing.</p></div>
+      <div class="proj proj-featured">
+        <div class="proj-info">
+          <h3>IOT-BASED CRAYFISH MONITORING AND GROWING SYSTEM</h3>
+          <p>It solves the problem of Automatic Feeding System, Water Quality Monitoring System, and Notifications sent to users regarding water quality conditions, and feeding schedules with the use of ESP32, Supabase, and Netlify. The result is still ongoing.</p>
+          <p style="margin-top:16px"><a href="https://iotcrayfishmonitoringsystem.netlify.app/index.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">View the project</a></p>
+          <p style="margin-top:16px;color:var(--text)">Please message me to get the username and password so you can confirm your interest in our project and see the parts that aren’t shown in the photo.</p>
+          <div class="req push">
+            <input id="rq-name-1" type="text" placeholder="Your Name" aria-label="Your Name" autocomplete="name">
+            <input id="rq-co-1" type="text" placeholder="Company Name" aria-label="Company Name" autocomplete="organization">
+            <button type="button" class="btn main" onclick="sendReq('rq-name-1','rq-co-1')">Request login</button>
+          </div>
+        </div>
+        <a class="proj-preview" href="Crayfish Monitoring.png" target="_blank" rel="noopener" aria-label="Open the project dashboard screenshot">
+          <img src="Crayfish Monitoring.png" alt="Dashboard preview of the IoT-based crayfish monitoring and growing system" loading="lazy">
+        </a>
+      </div>
       <div class="proj proj-featured">
         <div class="proj-info">
           <h3>IoT Crayfish Monitoring System</h3>
@@ -68,7 +60,7 @@
           <div class="req push">
             <input id="rq-name" type="text" placeholder="Your Name" aria-label="Your Name" autocomplete="name">
             <input id="rq-co" type="text" placeholder="Company Name" aria-label="Company Name" autocomplete="organization">
-            <button type="button" class="btn main" onclick="sendReq()">Request login</button>
+            <button type="button" class="btn main" onclick="sendReq('rq-name','rq-co')">Request login</button>
           </div>
         </div>
         <a class="proj-preview" href="Crayfish Monitoring.png" target="_blank" rel="noopener" aria-label="Open the IoT Crayfish Monitoring System dashboard screenshot">
@@ -99,8 +91,8 @@ if(isTouch){
   var links=document.querySelectorAll('a.mail-link');
   for(var i=0;i<links.length;i++){links[i].href='mailto:'+TO;links[i].removeAttribute('target');}
 }
-function sendReq(){
-  var n=document.getElementById('rq-name').value.trim(),c=document.getElementById('rq-co').value.trim();
+function sendReq(nameId,coId){
+  var n=document.getElementById(nameId).value.trim(),c=document.getElementById(coId).value.trim();
   if(!n||!c){alert('Please enter your name and company name.');return;}
   var su='Login request: IoT Crayfish Monitoring System',
       body='Hello Jordan,\n\nI viewed your IoT Crayfish Monitoring System and would like the username and password.\n\nName: '+n+'\nCompany: '+c+'\n\nThank you.';
