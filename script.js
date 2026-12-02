@@ -4,15 +4,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const sidebar = document.getElementById("sideNav");
     const toggle = document.getElementById("menuToggle");
+    const backdrop = document.getElementById("sidebarBackdrop");
 
     const links = document.querySelectorAll(".side-link");
     const panels = document.querySelectorAll("[data-page-panel]");
+
+    // Tablets and phones (matches the CSS breakpoint):
+    // the sidebar slides over the content instead of pushing it.
+    const smallScreen = window.matchMedia("(max-width: 1024px)");
 
     // OPEN SIDEBAR
     function openSidebar() {
         sidebar.classList.remove("closed");
         toggle.classList.remove("closed");
         document.body.classList.remove("sidebar-closed");
+        backdrop.classList.toggle("show", smallScreen.matches);
 
         toggle.setAttribute("aria-expanded", "true");
         toggle.setAttribute("aria-label", "Close sidebar");
@@ -23,6 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sidebar.classList.add("closed");
         toggle.classList.add("closed");
         document.body.classList.add("sidebar-closed");
+        backdrop.classList.remove("show");
 
         toggle.setAttribute("aria-expanded", "false");
         toggle.setAttribute("aria-label", "Open sidebar");
@@ -38,6 +45,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     });
+
+    // TAP OUTSIDE THE SIDEBAR TO CLOSE (tablet and phone)
+    backdrop.addEventListener("click", closeSidebar);
 
     // DISPLAY SELECTED CONTENT
     function showPage(page) {
@@ -80,8 +90,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             history.replaceState(null, "", "#" + page);
 
-            // Keep sidebar OPEN after selecting content
-            openSidebar();
+            // Laptop: keep the sidebar open.
+            // Tablet/phone: close it so the content is visible.
+            if (smallScreen.matches) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
 
         });
 
@@ -104,8 +119,28 @@ document.addEventListener("DOMContentLoaded", function () {
             : "profile"
     );
 
-    // OPEN SIDEBAR WHEN WEBSITE LOADS
-    openSidebar();
+    // INITIAL SIDEBAR STATE
+    // Open on laptop, closed on tablet/phone.
+    if (smallScreen.matches) {
+        closeSidebar();
+    } else {
+        openSidebar();
+    }
+
+    // WHEN THE SCREEN SIZE CHANGES (rotate device, resize window)
+    function onScreenChange() {
+        if (smallScreen.matches) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    }
+
+    if (smallScreen.addEventListener) {
+        smallScreen.addEventListener("change", onScreenChange);
+    } else {
+        smallScreen.addListener(onScreenChange); // older Safari
+    }
 
     // ESCAPE KEY CLOSES SIDEBAR
     document.addEventListener("keydown", function (event) {
