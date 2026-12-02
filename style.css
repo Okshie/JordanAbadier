@@ -225,3 +225,15 @@ body.sidebar-collapsed{padding-left:280px!important}
   .sidebar-foot{display:none}
   .profile-photo-wrap{align-items:flex-start}
 }
+
+
+/* Final fixed left sidebar layout */
+html,body{min-height:100%;overflow-x:hidden}
+body{padding-left:260px!important}
+.sidebar{display:flex!important;position:fixed!important;top:0!important;left:0!important;bottom:0!important;width:260px!important;height:100vh!important;min-height:100vh!important;padding:28px 18px 20px!important;flex-direction:column!important;background:var(--surface)!important;border-right:1px solid var(--line)!important;transform:none!important;z-index:100!important;overflow-y:auto!important}
+.sidebar .side-links{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;padding-top:25px!important}
+.sidebar .side-link{display:flex!important;align-items:center!important;min-height:48px!important}
+.sidebar .sidebar-foot{display:block!important;margin-top:auto!important}
+.menu-toggle,.sidebar-overlay{display:none!important}
+@media(max-width:760px){body{padding-left:210px!important}.sidebar{width:210px!important;padding:22px 12px 16px!important}.sidebar .side-links{grid-template-columns:1fr!important}.hero .wrap{grid-template-columns:1fr!important;gap:22px!important}.avatar{order:-1;width:120px!important;height:120px!important}h1{font-size:clamp(1.9rem,6vw,2.8rem)!important}}
+@media(max-width:420px){body{padding-left:174px!important}.sidebar{width:174px!important;padding:18px 9px 14px!important}}
