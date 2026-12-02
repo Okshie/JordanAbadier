@@ -12,31 +12,32 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><div class="wrap">
-  <b>Jordan Abadier</b>
-  <ul>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</div></nav>
+<aside class="sidebar is-open" id="sideNav" aria-label="Main navigation">
+  <div class="sidebar-brand">
+    <div class="sidebar-avatar">JA</div>
+    <div><strong>Jordan Abadier</strong><small>Personal Portfolio</small></div>
+  </div>
+  <nav class="side-links">
+    <a href="#profile" class="side-link active" data-page="profile"><span>01</span>Profile</a>
+    <a href="#education" class="side-link" data-page="education"><span>02</span>Education</a>
+    <a href="#skills" class="side-link" data-page="skills"><span>03</span>Skills</a>
+    <a href="#projects" class="side-link" data-page="projects"><span>04</span>Projects</a>
+    <a href="#contact" class="side-link" data-page="contact"><span>05</span>Contact</a>
+  </nav>
+  <div class="sidebar-foot">© 2026 Jordan Abadier</div>
+</aside>
 
-<header class="hero"><div class="wrap">
+<header class="hero page-section active-page" id="profile" data-page-panel="profile"><div class="wrap">
   <div>
     <p class="status"><i></i>Open to On-The-Job Training roles</p>
     <h1>Jordan Manguera Abadier</h1>
     <p class="lead">Computer Engineering student at Laguna State Polytechnic University. I learn fast, think through problems carefully, and communicate clearly with the people I work with.</p>
-    <div class="btns">
-      <a class="btn main mail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=jordanabadierja%40gmail.com" target="_blank" rel="noopener">Email me</a>
-      <a class="btn alt" href="#education">See my background</a>
-    </div>
   </div>
-  <div class="avatar"><span aria-hidden="true">JA</span><img src="Gemini_Generated_Image_ab0e6lab0e6lab0e%20(1)%20-%20Copy.png" alt="Jordan Abadier's profile picture" onerror="this.remove()"></div>
+  <div class="profile-photo-wrap"><div class="avatar"><span aria-hidden="true">JA</span><img src="Gemini_Generated_Image_ab0e6lab0e6lab0e%20(1)%20-%20Copy.png" alt="Jordan Abadier's profile picture" onerror="this.remove()"></div><p class="profile-age">Age: <strong id="profileAge">23</strong></p></div>
 </div></header>
 
 <main class="wrap">
-  <section id="education">
+  <section id="education" class="page-section" data-page-panel="education">
     <h2>Education</h2>
     <ol class="timeline">
       <li class="now"><span class="yr">2021 – Present</span><h3>BS in Computer Engineering</h3><p>Laguna State Polytechnic University</p></li>
@@ -46,17 +47,17 @@
     </ol>
   </section>
 
-  <section id="skills">
+  <section id="skills" class="page-section" data-page-panel="skills">
     <h2>Skills and languages</h2>
     <div class="cols">
       <div class="box"><h3>Core skills</h3>
-        <ul class="chips"><li>Time management</li><li>Critical thinking</li><li>Creativity</li><li>Communication</li></ul></div>
+        <ul class="chips"><li>Time management</li><li>Critical thinking</li><li>Computer and MS Office</li><li>Creativity</li><li>Communication</li></ul></div>
       <div class="box"><h3>Languages</h3>
         <ul class="chips"><li>English</li><li>Tagalog</li></ul></div>
     </div>
   </section>
 
-  <section id="projects">
+  <section id="projects" class="page-section" data-page-panel="projects">
     <h2>Projects</h2>
     <div class="projects">
       <div class="proj"><h3>IOT-BASED CRAYFISH MONITORING AND GROWING SYSTEM</h3><p>It solves the problem of Automatic Feeding System, Water Quality Monitoring System, and Notifications sent to users regarding water quality conditions, and feeding schedules with the use of ESP32, Supabase, and Netlify. The result is still ongoing.</p></div>
@@ -78,7 +79,7 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="page-section" data-page-panel="contact">
     <div class="contact">
       <p class="ask">I’m looking for a chance to apply. Send me a message and I’ll reply as soon as I can.</p>
       <div class="btns" style="justify-content:center">
@@ -92,6 +93,51 @@
 
 <footer><div class="wrap">© 2026 Jordan Abadier</div></footer>
 <script>
+(function(){
+  var links = document.querySelectorAll('.side-link');
+  var panels = document.querySelectorAll('[data-page-panel]');
+
+  function showPage(page){
+    panels.forEach(function(panel){
+      var active = panel.getAttribute('data-page-panel') === page;
+      panel.classList.toggle('active-page', active);
+      panel.setAttribute('aria-hidden', active ? 'false' : 'true');
+    });
+    links.forEach(function(link){
+      var active = link.getAttribute('data-page') === page;
+      link.classList.toggle('active', active);
+      if(active){ link.setAttribute('aria-current','page'); }
+      else { link.removeAttribute('aria-current'); }
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  links.forEach(function(link){
+    link.addEventListener('click', function(event){
+      event.preventDefault();
+      var page = link.getAttribute('data-page');
+      showPage(page);
+      history.replaceState(null, '', '#' + page);
+    });
+  });
+
+  var initialPage = location.hash.replace('#','');
+  var validPages = ['profile','education','skills','projects','contact'];
+  showPage(validPages.indexOf(initialPage) >= 0 ? initialPage : 'profile');
+
+  // Birthday: October 22, 2003. Age updates automatically every calendar year.
+  function updateAge(){
+    var today = new Date();
+    var age = today.getFullYear() - 2003;
+    var birthdayHasPassed = today.getMonth() > 9 ||
+      (today.getMonth() === 9 && today.getDate() >= 22);
+    if(!birthdayHasPassed){ age--; }
+    document.getElementById('profileAge').textContent = age;
+  }
+  updateAge();
+})();
+
+
 var TO='jordanabadierja@gmail.com';
 // Phones/tablets: open the device's own mail app. Computers: Gmail in the browser.
 var isTouch=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform));
